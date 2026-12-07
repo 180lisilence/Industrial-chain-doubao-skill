@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Industrial-chain-doubao-skill · 安卓静态 Triage 技能</title>
-<meta name="description" content="安卓 APK/DEX/SO 样本只读静态建档与初步 triage 的 Doubao Skill 方法库">
+<title>Industrial-chain-doubao-skill · 样本静态 Triage 技能库</title>
+<meta name="description" content="安卓 APK/DEX/SO 与 Windows PE/EXE/DLL 样本只读静态建档与初步 triage 的 Doubao Skill 方法库">
 <style>
   :root{
     --bg:#f6f7f9; --card:#ffffff; --ink:#1f2328; --muted:#57606a;
@@ -48,7 +48,7 @@
 <header>
   <div class="wrap">
     <h1>Industrial-chain-doubao-skill</h1>
-    <p class="sub">安卓 APK / DEX / SO 样本<strong>只读</strong>静态建档与初步 triage 的 Doubao Skill 方法库：从 badging、Manifest、解包产物、native so、字符串线索中提取身份与技术栈，按固定台账模板落盘，产出分级可修改点骨架。</p>
+    <p class="sub">样本<strong>只读</strong>静态建档与初步 triage 的 Doubao Skill 方法库，覆盖两条产品线：安卓 APK / DEX / SO 与 Windows PE / EXE / DLL；从头信息、结构表、解包产物、字符串与壳特征中提取身份与技术栈，按固定台账模板落盘，产出分级可修改点骨架。</p>
     <div class="badges">
       <span class="badge">Python 3.10+</span>
       <span class="badge">核心纯标准库</span>
@@ -57,7 +57,8 @@
     </div>
     <div class="actions">
       <a class="btn btn-primary" href="https://github.com/180lisilence/Industrial-chain-doubao-skill" target="_blank" rel="noopener">查看源码仓库</a>
-      <a class="btn" href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/android-recon-triage/SKILL.md" target="_blank" rel="noopener">技能入口 SKILL.md</a>
+      <a class="btn" href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/android-recon-triage/SKILL.md" target="_blank" rel="noopener">安卓技能 SKILL.md</a>
+      <a class="btn" href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/windows-pe-triage/SKILL.md" target="_blank" rel="noopener">PE 技能 SKILL.md</a>
     </div>
   </div>
 </header>
@@ -70,9 +71,10 @@
       <div class="card">
         <h3>覆盖</h3>
         <ul>
-          <li>样本身份识别：包名 / 版本 / SDK / ABI / 入口 Activity / 权限 / 体积</li>
-          <li>解包与规模统计：dex / smali / Java / so / assets 计数</li>
-          <li>静态线索扫描：字符串分组、ELF 符号、壳与加固特征、签名证书线索</li>
+          <li>安卓身份识别：包名 / 版本 / SDK / ABI / 入口 Activity / 权限 / 体积</li>
+          <li>PE 身份识别：机器 / 位宽 / 子系统 / 入口 / 时间戳 / .NET 判定 / 版本资源 / 哈希</li>
+          <li>结构与规模：安卓 dex/smali/so/assets 计数；PE 节表 / 导入导出表 / 目录表</li>
+          <li>静态线索扫描：字符串分组、符号线索、壳与加固特征、签名目录线索</li>
           <li>可修改点 A/B/C/D 分级台账建档</li>
         </ul>
       </div>
@@ -98,6 +100,8 @@
         <tr><td><code>strings_scan.py</code></td><td>可打印串提取，按授权 / 卡密 / URL / 签名 / 反调试 / SDK 标识分组</td></tr>
         <tr><td><code>elf_triage.py</code></td><td>ELF(so/exe) 架构 / 类型 / NEEDED / 导出 / 导入 / JNI 线索初筛</td></tr>
         <tr><td><code>packer_detect.py</code></td><td>DIE CLI + UPX 测试 + 特征关键词，判定壳 / 编译器</td></tr>
+        <tr><td><code>pe_identity.py</code></td><td>PE 身份识别：机器 / 位宽 / 子系统 / 入口 / 时间戳 / 校验和 / .NET 判定 / 版本资源 / 哈希；标准库为主，pefile 增强，rabin2 回退</td></tr>
+        <tr><td><code>pe_triage.py</code></td><td>PE 结构初筛：节表 / 导入 DLL 与函数 / 导出表 / 数据目录 / 签名目录在位</td></tr>
         <tr><td><code>_toolfind.py</code></td><td>外部工具自动发现：环境变量 &gt; PATH &gt; 版本通配搜索，不写死绝对路径</td></tr>
         <tr><td><code>_skillfind.py</code></td><td>本地技能库扫描与意图路由：解析 frontmatter，分词 + 同义词打分召回</td></tr>
       </tbody>
@@ -112,7 +116,11 @@
         <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/android-recon-triage/references/sop.md" target="_blank" rel="noopener">sop.md</a></td><td>七阶段 SOP 细则与各阶段台账落点</td></tr>
         <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/android-recon-triage/references/ledger-conventions.md" target="_blank" rel="noopener">ledger-conventions.md</a></td><td>台账字段、A/B/C/D 分级口径、变体兼容、红线纪律</td></tr>
         <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/android-recon-triage/references/protection-map.md" target="_blank" rel="noopener">protection-map.md</a></td><td>已见防护 / 壳类型地图与静态识别要点</td></tr>
-        <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/android-recon-triage/references/toolchain.md" target="_blank" rel="noopener">toolchain.md</a></td><td>工具参考版本、定位方式与已知坑</td></tr>
+        <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/android-recon-triage/references/toolchain.md" target="_blank" rel="noopener">toolchain.md</a></td><td>安卓工具参考版本、定位方式与已知坑</td></tr>
+        <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/windows-pe-triage/SKILL.md" target="_blank" rel="noopener">PE 技能入口 SKILL.md</a></td><td>Windows PE/EXE/DLL 静态 triage 技能说明</td></tr>
+        <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/windows-pe-triage/references/sop.md" target="_blank" rel="noopener">PE sop.md</a></td><td>PE 七阶段 SOP 细则与台账落点</td></tr>
+        <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/windows-pe-triage/references/protection-map.md" target="_blank" rel="noopener">PE protection-map.md</a></td><td>PE 压缩壳 / 保护壳 / 运行时形态地图</td></tr>
+        <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/windows-pe-triage/references/toolchain.md" target="_blank" rel="noopener">PE toolchain.md</a></td><td>PE 工具参考版本、定位方式与已知坑</td></tr>
       </tbody>
     </table>
   </section>
