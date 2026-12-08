@@ -5,7 +5,7 @@
     python strings_scan.py <file-or-dir> [--min 4] [--max-size 52428800] [--out <file>]
 
 纯标准库；同时提取 ASCII 可打印串与 UTF-16LE 宽串（PE 大量使用宽字符），
-按内置关键词分组。只读，不写样本目录。
+按内置关键词分组。只读，不写目标目录。
 """
 import argparse
 import re

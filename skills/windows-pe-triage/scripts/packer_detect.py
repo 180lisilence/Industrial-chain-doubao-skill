@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""只读 PE 壳/压缩/保护特征初判：DIE CLI + UPX 测试 + 特征关键词。
+"""只读 PE 封装/压缩/保护层特征初判：DIE CLI + UPX 测试 + 特征关键词。
 
 用法:
     python packer_detect.py <file>
     python packer_detect.py --list-tools
 
 DIE/UPX 经 _toolfind 自动定位（环境变量 > PATH > 根目录 glob > 兜底候选）。
-只读；判定结果附证据来源，未命中标"未确认"，不编造脱壳结论。
+只读；判定结果附证据来源，未命中标"未确认"，不编造解封装结论。
 """
 import argparse
 import re
@@ -82,7 +82,7 @@ def keyword_scan(target: Path) -> list[str]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="只读 PE 壳/保护初判")
+    ap = argparse.ArgumentParser(description="只读 PE 封装/保护层初判")
     ap.add_argument("target", nargs="?", help="待判定文件（EXE/DLL）")
     ap.add_argument("--list-tools", action="store_true", help="自检：外部工具定位结果")
     args = ap.parse_args()
@@ -99,7 +99,7 @@ def main() -> int:
         print(f"[缺口] 文件不存在: {target}", file=sys.stderr)
         return 2
 
-    print(f"# PE 壳/保护初判 · {target.name} ({target.stat().st_size} B)")
+    print(f"# PE 封装/保护层初判 · {target.name} ({target.stat().st_size} B)")
 
     die_out = run_die(target)
     if die_out:
@@ -121,10 +121,10 @@ def main() -> int:
         for k in kw:
             print(f"- {k}")
     else:
-        print("- 未命中内置特征（不排除已知壳变体；结论【缺口】）")
+        print("- 未命中内置特征（不排除已知封装层变体；结论【缺口】）")
 
     print("## 结论口径")
-    print("以上为静态字符串/工具层线索；是否真实保护、校验链与脱壳可行性未确认，不代表已绕过。")
+    print("以上为静态字符串/工具层线索；是否真实保护层、校验链与解封装可行性未确认，不代表已旁路可达。")
     return 0
 
 

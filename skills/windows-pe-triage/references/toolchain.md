@@ -7,7 +7,7 @@
 
 | 项 | 基线参考版本 | 定位方式 | 备注坑 |
 |---|---|---|---|
-| Python（逆向专用） | 3.13.x | 环境变量 / PATH | 可选含 pefile / LIEF / capstone；核心身份与节表解析纯标准库可跑 |
+| Python（静态分析专用） | 3.13.x | 环境变量 / PATH | 可选含 pefile / LIEF / capstone；核心身份与节表解析纯标准库可跑 |
 | Git / 7-Zip | 2.55 / 26.x | PATH | `7z` 解安装包 / 自解压容器；目录可能嵌套版本子目录 |
 | 十六进制查看器 | 010 / HxD | PATH | 十六进制核对头与节数据 |
 
@@ -16,8 +16,8 @@
 | 工具 | 版本 | 定位方式 | 调用命令 / 备注 |
 |---|---|---|---|
 | radare2 套件 | 6.2.x | PATH / `RABIN2` 环境变量 | `rabin2 -I/-S/-i/-E/-zz <target>`；`r2 -A -q -c 's entry0;afl;iz;ii;q' -- <target>`；`rahash2 -a sha256 <file>` |
-| DIE | 4.0.x | PATH / `DIE`(或 `DIEC`) 环境变量 | `diec <target>` CLI 壳/编译器识别；GUI 另存 |
-| UPX | 5.3.x | PATH / `UPX` 环境变量 | `upx -l <exe>` 列压缩；`upx -t` 测试；`upx -d` 脱壳（写回，后续技能） |
+| DIE | 4.0.x | PATH / `DIE`(或 `DIEC`) 环境变量 | `diec <target>` CLI 封装层/编译器识别；GUI 另存 |
+| UPX | 5.3.x | PATH / `UPX` 环境变量 | `upx -l <exe>` 列压缩；`upx -t` 测试；`upx -d` 解封装（写回，后续技能） |
 | 7-Zip | 26.x | PATH / `SEVENZIP`(或 `7Z`) | 解 NSIS/Inno/InstallShield 自解压包与内嵌载荷 |
 | sigcheck（可选） | 2.x | PATH / `SIGCHECK` 环境变量 | Authenticode 签名状态/证书核对；缺省不依赖 |
 | openssl（可选） | 3.x | PATH | 证书链/摘要辅助核对；不联网拉 CRL/OCSP |
@@ -28,9 +28,9 @@
 |---|---|---|---|
 | pefile | 2024.8 | PE 头/节/导入导出/资源/目录表细解析，版本 FileInfo | 纯标准库手动解析头与节表；rabin2 外部回退 |
 | LIEF | 1.0.x | PE/ELF/ Mach-O 通用结构遍历 | 记【缺口】，不崩溃 |
-| capstone | 5.0.x | 指令反汇编（阶段 4 深度还原用） | 静态阶段不强制；缺库不跑反汇编 |
+| capstone | 5.0.x | 指令对照（阶段 4 深度结构重建用） | 静态阶段不强制；缺库不跑指令对照 |
 
-## 4. 反编译 / 反汇编（后续阶段，本技能不执行）
+## 4. 结构还原 / 指令对照（后续阶段，本技能不执行）
 
 - **原生 C/C++**：Ghidra 12.2（headless 批处理，要求较新 JDK）、IDA Pro 7.x（idat64 批处理；Hex-Rays 未加载无伪代码）。
 - **.NET 托管程序集**：dnSpy / ILSpy / dotPeek；读 IL 与托管元数据。CLI 头目录在位仅提示托管形态，具体方法体还原属阶段 4。

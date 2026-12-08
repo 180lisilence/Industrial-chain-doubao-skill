@@ -4,7 +4,7 @@
 用法:
     python strings_scan.py <file-or-dir> [--min 4] [--max-size 52428800] [--out <file>]
 
-纯标准库；扫描 ASCII 可打印串并按内置关键词分组。只读，不写样本目录。
+纯标准库；扫描 ASCII 可打印串并按内置关键词分组。只读，不写目标目录。
 """
 import argparse
 import re

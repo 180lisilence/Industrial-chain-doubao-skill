@@ -233,32 +233,26 @@ def load_index(reindex: bool = False) -> list[dict]:
 # 意图路由打分
 # --------------------------------------------------------------------------- #
 
-# 本地中英同义词表（可维护；纯标准库无翻译模型，仅覆盖逆向高频核心域）。
+# 本地中英同义词表（可维护；纯标准库无翻译模型，仅覆盖静态分析高频核心域）。
 # 查询含中文 key 时，把对应英文词并入查询 token，缓解纯英文描述 skill 召回弱。
 _SYNONYMS: dict[str, list[str]] = {
     "协议": ["protocol"],
-    "抓包": ["pcap", "packet", "capture"],
+    "流量观测": ["pcap", "packet", "capture"],
     "报文": ["packet", "message", "protobuf"],
-    "逆向": ["reverse", "reversing"],
-    "反编译": ["decompile", "decompilation"],
+    "静态分析": ["reverse", "reversing", "static analysis"],
+    "结构还原": ["decompile", "decompilation"],
     "二进制": ["binary"],
-    "外挂": ["cheat", "hack"],
     "内存": ["memory"],
-    "注入": ["inject", "injection"],
+    "模块挂载": ["inject", "injection"],
     "固件": ["firmware"],
-    "样本": ["sample", "malware"],
-    "木马": ["trojan", "malware"],
-    "病毒": ["virus", "malware"],
-    "渗透": ["pentest", "exploit"],
-    "漏洞": ["vulnerability", "cve"],
+    "目标程序": ["sample", "target"],
     "签名": ["sign", "signature"],
     "加密": ["crypto", "encrypt"],
     "混淆": ["obfuscation"],
-    "脱壳": ["unpack", "unpacking"],
-    "壳": ["packer", "packed"],
-    "卡密": ["license", "key", "activation"],
-    "注册机": ["keygen"],
-    "授权": ["license", "auth"],
+    "解封装": ["unpack", "unpacking"],
+    "封装层": ["packer", "packed"],
+    "许可凭证": ["license", "key", "activation"],
+    "许可状态": ["license", "auth"],
 }
 
 

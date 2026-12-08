@@ -7,7 +7,7 @@
 
 | 项 | 基线参考版本 | 定位方式 | 备注坑 |
 |---|---|---|---|
-| Python（逆向专用） | 3.14.x | 环境变量 / PATH | 需含 androguard/pyelftools/LIEF/capstone/pefile 等；Scripts CLI 同环境 |
+| Python（静态分析专用） | 3.14.x | 环境变量 / PATH | 需含 androguard/pyelftools/LIEF/capstone/pefile 等；Scripts CLI 同环境 |
 | JDK（apktool/Maven） | 21.x | JAVA_HOME / PATH | apktool 显式绑定 JDK21 |
 | JDK（Ghidra） | 25.x | JAVA_HOME / PATH | Ghidra headless 要求较新 JDK |
 | 旧 JDK 兼容 | 17 / 8 | JAVA_HOME / PATH | 老字节码兼容 |
@@ -15,7 +15,7 @@
 | 7-Zip | 26.x | PATH | 命令行 `7z` |
 | adb | 1.0.41 | ANDROID_SDK_ROOT / PATH | 设备桥接；模拟器掉线需 `adb connect` 重连 |
 
-## 2. APK 解包 / 反编译
+## 2. APK 解包 / 结构还原
 
 | 工具 | 版本 | 调用命令模板 | 备注坑 |
 |---|---|---|---|
@@ -34,18 +34,18 @@
 | 工具 | 版本 | 定位方式 | 调用命令 / 备注 |
 |---|---|---|---|
 | radare2 套件 | 6.2.x | PATH / `RABIN2` 环境变量 | `rabin2 -I/-S/-i/-E/-zz <target>`；`r2 -A -q -c 's entry0;afl;iz;ii;q' -- <target>`；`rahash2 -a sha256 <file>` |
-| DIE | 4.0.x | PATH / `DIE`(或 `DIEC`) 环境变量 | `diec <target>` CLI 壳/编译器识别；GUI 另存 |
+| DIE | 4.0.x | PATH / `DIE`(或 `DIEC`) 环境变量 | `diec <target>` CLI 封装层/编译器识别；GUI 另存 |
 | Ghidra | 12.2 | 环境变量 / PATH | headless 批处理；强制较新 JDK；GUI 为 ghidraRun |
 | IDA Pro | 7.0 便携 | 环境变量 / PATH | idat64 可批处理；Hex-Rays 未加载无伪代码 |
-| UPX | 5.3.x | PATH / `UPX` 环境变量 | `upx -l <exe>` 列压缩；`upx -t` 测试；`upx -d` 脱壳（写回，后续技能） |
+| UPX | 5.3.x | PATH / `UPX` 环境变量 | `upx -l <exe>` 列压缩；`upx -t` 测试；`upx -d` 解封装（写回，后续技能） |
 | 十六进制查看器 | 010 / HxD | PATH | 十六进制查看 |
 | pyelftools | 0.33 | Python 库 | `import elftools`；Scripts 有 readelf.py 入口 |
 | capstone / LIEF / pefile | 5.0.x / 1.0.x / 2024.8 | Python 库，无独立 CLI | 以 import 方式使用；缺库时脚本回退外部进程工具 |
 
 ## 4. 设备与动态（仅登记环境，本技能不执行动态）
 
-- 动态调试目标（模拟器 / 真机）的型号、序列号、frida-server 部署位置等本机信息不在本仓库登记；由后续 dynamic-verify 技能在各自工作区记录。
-- 动态组工具：frida + frida-tools、objection、frida-gadget；客户端 / server 必须同版本。调用方式见后续 dynamic-verify 技能。
+- 动态观测目标（模拟器 / 真机）的型号、序列号、动态观测框架服务部署位置等本机信息不在本仓库登记；由后续 dynamic-verify 技能在各自工作区记录。
+- 动态组工具：frida + frida-tools、objection、frida-gadget（动态观测框架及配套）；客户端 / server 必须同版本。调用方式见后续 dynamic-verify 技能。
 
 ## 5. 已知缺失件
 

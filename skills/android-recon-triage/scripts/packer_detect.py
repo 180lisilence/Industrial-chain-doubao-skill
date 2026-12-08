@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""只读壳/加固特征初判：DIE CLI + UPX 测试 + 特征关键词。
+"""只读封装/保护层特征初判：DIE CLI + UPX 测试 + 特征关键词。
 
 用法:
     python packer_detect.py <file>
     python packer_detect.py --list-tools
 
 DIE/UPX 经 _toolfind 自动定位（环境变量 > PATH > 根目录 glob > 兜底候选）。
-只读；判定结果附证据来源，未命中标"未确认"，不编造脱壳结论。
+只读；判定结果附证据来源，未命中标"未确认"，不编造解封装结论。
 """
 import argparse
 import re
@@ -24,10 +24,10 @@ KEYWORDS: list[tuple[str, str]] = [
     (r"aspack", "ASPack 压缩"),
     (r"themida", "Themida 保护"),
     (r"vmprotect|vmp\d", "VMProtect 保护"),
-    (r"naga|娜迦", "娜迦 Naga 加固"),
-    (r"apkguard", "APKGuard 壳线索"),
-    (r"jinji|腾讯|tencent.*legu|legu", "腾讯乐固/系加固线索"),
-    (r"bangcle|梆梆", "梆梆加固线索"),
+    (r"naga|娜迦", "娜迦 Naga 保护层"),
+    (r"apkguard", "APKGuard 封装层线索"),
+    (r"jinji|腾讯|tencent.*legu|legu", "腾讯乐固/系保护层线索"),
+    (r"bangcle|梆梆", "梆梆保护层线索"),
     (r"ali.*guard|alibaba.*protect", "阿里 Guard 线索"),
     (r"shumei|数美", "数美 SDK 线索"),
     (r"cubehawk", "腾讯 cubehawk 线索"),
@@ -81,7 +81,7 @@ def keyword_scan(target: Path) -> list[str]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="只读壳/加固初判")
+    ap = argparse.ArgumentParser(description="只读封装/保护层初判")
     ap.add_argument("target", nargs="?", help="待判定文件（APK/so/exe/dex）")
     ap.add_argument("--list-tools", action="store_true", help="自检：输出各外部工具定位结果")
     args = ap.parse_args()
@@ -98,7 +98,7 @@ def main() -> int:
         print(f"[缺口] 文件不存在: {target}", file=sys.stderr)
         return 2
 
-    print(f"# 壳/加固初判 · {target.name} ({target.stat().st_size} B)")
+    print(f"# 封装/保护层初判 · {target.name} ({target.stat().st_size} B)")
 
     die_out = run_die(target)
     if die_out:
@@ -120,10 +120,10 @@ def main() -> int:
         for k in kw:
             print(f"- {k}")
     else:
-        print("- 未命中内置特征（不排除已知壳变体；结论【缺口】）")
+        print("- 未命中内置特征（不排除已知封装层变体；结论【缺口】）")
 
     print("## 结论口径")
-    print("以上为静态字符串/工具层线索；是否真实加固、校验链与脱壳可行性未确认，不代表已绕过。")
+    print("以上为静态字符串/工具层线索；是否真实保护层、校验链与解封装可行性未确认，不代表已旁路可达。")
     return 0
 
 

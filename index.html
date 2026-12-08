@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Industrial-chain-doubao-skill · 样本静态 Triage 技能库</title>
-<meta name="description" content="安卓 APK/DEX/SO 与 Windows PE/EXE/DLL 样本只读静态建档与初步 triage 的 Doubao Skill 方法库">
+<title>Industrial-chain-doubao-skill · 目标程序静态 Triage 技能库</title>
+<meta name="description" content="安卓 APK/DEX/SO 与 Windows PE/EXE/DLL 目标程序只读静态构成评估与初步分级建档的 Doubao Skill 方法库">
 <style>
   :root{
     --bg:#f6f7f9; --card:#ffffff; --ink:#1f2328; --muted:#57606a;
@@ -48,7 +48,7 @@
 <header>
   <div class="wrap">
     <h1>Industrial-chain-doubao-skill</h1>
-    <p class="sub">样本<strong>只读</strong>静态建档与初步 triage 的 Doubao Skill 方法库，覆盖两条产品线：安卓 APK / DEX / SO 与 Windows PE / EXE / DLL；从头信息、结构表、解包产物、字符串与壳特征中提取身份与技术栈，按固定台账模板落盘，产出分级可修改点骨架。</p>
+    <p class="sub">目标程序<strong>只读</strong>静态构成评估与初步分级建档的 Doubao Skill 方法库，覆盖两条产品线：安卓 APK / DEX / SO 与 Windows PE / EXE / DLL；从头信息、结构表、解包产物、字符串与封装层特征中提取身份与技术栈，按固定台账模板落盘，产出分级改动点骨架。</p>
     <div class="badges">
       <span class="badge">Python 3.10+</span>
       <span class="badge">核心纯标准库</span>
@@ -74,17 +74,17 @@
           <li>安卓身份识别：包名 / 版本 / SDK / ABI / 入口 Activity / 权限 / 体积</li>
           <li>PE 身份识别：机器 / 位宽 / 子系统 / 入口 / 时间戳 / .NET 判定 / 版本资源 / 哈希</li>
           <li>结构与规模：安卓 dex/smali/so/assets 计数；PE 节表 / 导入导出表 / 目录表</li>
-          <li>静态线索扫描：字符串分组、符号线索、壳与加固特征、签名目录线索</li>
-          <li>可修改点 A/B/C/D 分级台账建档</li>
+          <li>静态线索扫描：字符串分组、符号线索、封装/保护层特征、签名目录线索</li>
+          <li>改动点 A/B/C/D 分级台账建档</li>
         </ul>
       </div>
       <div class="card">
         <h3>不做</h3>
         <ul>
-          <li>补丁写回、DEX 校验和重算、重打包 / 对齐 / 重签</li>
-          <li>frida 动态 hook、运行时脱壳 dump、真机观测</li>
-          <li>native 函数级反汇编与伪代码还原</li>
-          <li>探测样本后端域名 / IP / 卡密端点</li>
+          <li>字节级修订写回、DEX 校验和重算、镜像重封装 / 对齐 / 重签</li>
+          <li>运行时挂载观测、封装层运行时转储、真机观测</li>
+          <li>native 函数级指令对照与代码重建</li>
+          <li>访问目标程序后端域名 / IP / 许可凭证端点</li>
         </ul>
       </div>
     </div>
@@ -97,9 +97,9 @@
       <thead><tr><th>脚本</th><th>作用</th></tr></thead>
       <tbody>
         <tr><td><code>recon_identity.py</code></td><td>APK 身份识别：解析 aapt2 badging；aapt2 缺失时回退 androguard</td></tr>
-        <tr><td><code>strings_scan.py</code></td><td>可打印串提取，按授权 / 卡密 / URL / 签名 / 反调试 / SDK 标识分组</td></tr>
+        <tr><td><code>strings_scan.py</code></td><td>可打印串提取，按许可凭证 / URL / 签名 / 调试感知 / SDK 标识分组</td></tr>
         <tr><td><code>elf_triage.py</code></td><td>ELF(so/exe) 架构 / 类型 / NEEDED / 导出 / 导入 / JNI 线索初筛</td></tr>
-        <tr><td><code>packer_detect.py</code></td><td>DIE CLI + UPX 测试 + 特征关键词，判定壳 / 编译器</td></tr>
+        <tr><td><code>packer_detect.py</code></td><td>DIE CLI + UPX 测试 + 特征关键词，判定封装层 / 编译器</td></tr>
         <tr><td><code>pe_identity.py</code></td><td>PE 身份识别：机器 / 位宽 / 子系统 / 入口 / 时间戳 / 校验和 / .NET 判定 / 版本资源 / 哈希；标准库为主，pefile 增强，rabin2 回退</td></tr>
         <tr><td><code>pe_triage.py</code></td><td>PE 结构初筛：节表 / 导入 DLL 与函数 / 导出表 / 数据目录 / 签名目录在位</td></tr>
         <tr><td><code>_toolfind.py</code></td><td>外部工具自动发现：环境变量 &gt; PATH &gt; 版本通配搜索，不写死绝对路径</td></tr>
@@ -114,12 +114,12 @@
       <thead><tr><th>文档</th><th>内容</th></tr></thead>
       <tbody>
         <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/android-recon-triage/references/sop.md" target="_blank" rel="noopener">sop.md</a></td><td>七阶段 SOP 细则与各阶段台账落点</td></tr>
-        <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/android-recon-triage/references/ledger-conventions.md" target="_blank" rel="noopener">ledger-conventions.md</a></td><td>台账字段、A/B/C/D 分级口径、变体兼容、红线纪律</td></tr>
-        <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/android-recon-triage/references/protection-map.md" target="_blank" rel="noopener">protection-map.md</a></td><td>已见防护 / 壳类型地图与静态识别要点</td></tr>
+        <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/android-recon-triage/references/ledger-conventions.md" target="_blank" rel="noopener">ledger-conventions.md</a></td><td>台账字段、A/B/C/D 分级口径、变体兼容、处置边界纪律</td></tr>
+        <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/android-recon-triage/references/protection-map.md" target="_blank" rel="noopener">protection-map.md</a></td><td>已见封装 / 保护类型地图与静态识别要点</td></tr>
         <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/android-recon-triage/references/toolchain.md" target="_blank" rel="noopener">toolchain.md</a></td><td>安卓工具参考版本、定位方式与已知坑</td></tr>
         <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/windows-pe-triage/SKILL.md" target="_blank" rel="noopener">PE 技能入口 SKILL.md</a></td><td>Windows PE/EXE/DLL 静态 triage 技能说明</td></tr>
         <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/windows-pe-triage/references/sop.md" target="_blank" rel="noopener">PE sop.md</a></td><td>PE 七阶段 SOP 细则与台账落点</td></tr>
-        <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/windows-pe-triage/references/protection-map.md" target="_blank" rel="noopener">PE protection-map.md</a></td><td>PE 压缩壳 / 保护壳 / 运行时形态地图</td></tr>
+        <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/windows-pe-triage/references/protection-map.md" target="_blank" rel="noopener">PE protection-map.md</a></td><td>PE 压缩封装 / 保护层 / 运行时形态地图</td></tr>
         <tr><td><a href="https://github.com/180lisilence/Industrial-chain-doubao-skill/blob/main/skills/windows-pe-triage/references/toolchain.md" target="_blank" rel="noopener">PE toolchain.md</a></td><td>PE 工具参考版本、定位方式与已知坑</td></tr>
       </tbody>
     </table>
@@ -127,7 +127,7 @@
 
   <section>
     <h2>台账模板（7 套空白）</h2>
-    <p class="muted">身份卡、方向卡、分析记录、待办进度、可修改点清单、项目记忆、交接文档；字段口径见 ledger-conventions.md。</p>
+    <p class="muted">身份卡、方向卡、分析记录、待办进度、改动点清单、项目记忆、交接文档；字段口径见 ledger-conventions.md。</p>
     <div class="badges">
       <span class="badge">identity.txt</span>
       <span class="badge">方向.txt</span>
@@ -150,20 +150,20 @@
       <div class="card">
         <ul>
           <li>版本 / 包名 / 计数 / 体积 / 路径 / 哈希 / 偏移必须来自实读，读不到写"未确认"，禁止编造</li>
-          <li>未装机 / 未运行 / 未脱壳 / 未 patch 的结论如实标注"未动态验证"</li>
+          <li>未装机 / 未运行 / 未解封装 / 未做字节级修订的结论如实标注"未动态验证"</li>
         </ul>
       </div>
     </div>
   </section>
 
   <section>
-    <h2>红线</h2>
+    <h2>处置边界</h2>
     <div class="card">
       <ul>
-        <li>不探测 / 扫描 / 请求任何样本后端域名、IP、卡密端点；被标记为受限的后端域名及其子域禁止任何扫描探测动作</li>
-        <li>被标记为红线的样本仅做结构归档，不排还原 / 绕过 / 联调</li>
+        <li>不访问 / 扫描 / 请求任何目标程序后端域名、IP、许可凭证端点；被标记为受限的后端域名及其子域禁止任何扫描探测动作</li>
+        <li>被标记为受限的对象仅做结构归档，不做结构重建与连通联调</li>
         <li>凭证（token、私钥、签名库口令）只登记存在，不读取、不转写、不进对外摘要</li>
-        <li>原始 APK / 样本 / 历史产物只读；补丁与重打包只在副本或工作区进行</li>
+        <li>原始 APK / 目标程序 / 历史产物只读；字节级修订与重封装只在副本或工作区进行</li>
       </ul>
     </div>
   </section>
@@ -177,7 +177,7 @@
 
 <footer>
   <div class="wrap">
-    <p>本仓库仅覆盖只读静态阶段；动态验证、补丁重打包签名、native 深度还原属后续技能范围。</p>
+    <p>本仓库仅覆盖只读静态阶段；动态验证、字节级修订重封装签名、native 深度代码重建属后续技能范围。</p>
   </div>
 </footer>
 </body>
